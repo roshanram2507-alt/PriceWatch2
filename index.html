@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartProcure | AI-Powered Procurement</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="logo">
+                    <h1>SmartProcure</h1>
+                    <p>AI-Powered Procurement Platform</p>
+                </div>
+                <div class="user-type">
+                    <button id="userBtn" class="active">Factory User</button>
+                    <button id="clientBtn">Procurement Officer</button>
+                </div>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" value="user">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" value="password">
+                </div>
+                <button class="login-btn" id="loginButton">Login to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Officer Dashboard -->
+    <div id="officerDashboard" class="page">
+        <div class="container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>SmartProcure</h2>
+                    <p>Officer Dashboard</p>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="active" data-tab="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                    <li data-tab="priceAnalytics"><i class="fas fa-chart-line"></i> Price Analytics</li>
+                    <li data-tab="inventory"><i class="fas fa-boxes"></i> Inventory</li>
+                    <li data-tab="suppliers"><i class="fas fa-truck"></i> Suppliers</li>
+                    <li data-tab="purchaseOrders"><i class="fas fa-shopping-cart"></i> Purchase Orders</li>
+                    <li data-tab="userOrders"><i class="fas fa-clipboard-list"></i> User Orders</li>
+                    <li data-tab="notifications"><i class="fas fa-bell"></i> Notifications</li>
+                    <li id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="header">
+                    <h1>Procurement Officer Dashboard</h1>
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="User">
+                        <div>
+                            <h3>Rajesh Kumar</h3>
+                            <p>Procurement Officer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <!-- Stats Cards -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(52, 152, 219, 0.2); color: var(--secondary);">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Avg. Material Cost</h3>
+                                <p>₹12,450</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(46, 204, 113, 0.2); color: var(--success);">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Stock Alert</h3>
+                                <p>3 Materials</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(243, 156, 18, 0.2); color: var(--warning);">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Suppliers</h3>
+                                <p>24 Vendors</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(231, 76, 60, 0.2); color: var(--accent);">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Cost Savings (MTD)</h3>
+                                <p>₹2,85,000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Left Column -->
+                        <div>
+                            <!-- Price Prediction Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>AI Price Prediction</h2>
+                                    <div class="material-selector">
+                                        <button class="material-btn active" data-material="steel">Steel</button>
+                                        <button class="material-btn" data-material="copper">Copper</button>
+                                        <button class="material-btn" data-material="aluminum">Aluminum</button>
+                                        <button class="material-btn" data-material="plastic">Plastic</button>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="priceChart"></canvas>
+                                </div>
+                                <div class="recommendation buy-now">
+                                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                                    <div>
+                                        <h3>Buy Now Recommendation</h3>
+                                        <p>Prices expected to rise by 4.2% in the next 7 days. Purchase now to maximize savings.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stock Management Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Stock Management</h2>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="stockChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div>
+                            <!-- Supplier Ranking Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Supplier Ranking</h2>
+                                </div>
+                                <table class="supplier-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Supplier</th>
+                                            <th>Rating</th>
+                                            <th>Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Metals India Ltd.</td>
+                                            <td>4.8 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="score score-high">92</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bharat Steel Works</td>
+                                            <td>4.6 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="score score-high">88</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Copper Corp</td>
+                                            <td>4.3 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="score score-medium">79</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Plastico</td>
+                                            <td>4.1 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="score score-medium">75</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>AluSource</td>
+                                            <td>3.9 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="score score-low">68</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Purchase Recommendation Card -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Purchase Recommendation</h2>
+                                </div>
+                                <div class="purchase-form">
+                                    <div class="form-control">
+                                        <label for="material">Material</label>
+                                        <select id="material">
+                                            <option value="steel">Steel</option>
+                                            <option value="copper">Copper</option>
+                                            <option value="aluminum">Aluminum</option>
+                                            <option value="plastic">Plastic</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-control">
+                                        <label for="quantity">Quantity (kg)</label>
+                                        <input type="number" id="quantity" value="1000">
+                                    </div>
+                                    <div class="form-control">
+                                        <label for="delivery">Delivery Date</label>
+                                        <input type="date" id="delivery">
+                                    </div>
+                                    <div class="form-control">
+                                        <label for="supplier">Preferred Supplier</label>
+                                        <select id="supplier">
+                                            <option value="metals">Metals India Ltd.</option>
+                                            <option value="bharat">Bharat Steel Works</option>
+                                            <option value="copper">Copper Corp</option>
+                                        </select>
+                                    </div>
+                                    <button class="purchase-btn" id="generatePO">Generate Purchase Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Price Analytics Tab -->
+                <div id="priceAnalytics" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Price Analytics</h2>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="chart-container">
+                                <canvas id="analyticsChart"></canvas>
+                            </div>
+                            <div class="analytics-table">
+                                <h3>Price Comparison</h3>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Material</th>
+                                            <th>Current Price</th>
+                                            <th>7-Day Forecast</th>
+                                            <th>Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Steel</td>
+                                            <td>₹120/kg</td>
+                                            <td>₹114/kg</td>
+                                            <td class="positive">-5%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Copper</td>
+                                            <td>₹680/kg</td>
+                                            <td>₹655/kg</td>
+                                            <td class="positive">-3.7%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Aluminum</td>
+                                            <td>₹220/kg</td>
+                                            <td>₹215/kg</td>
+                                            <td class="positive">-2.3%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Plastic</td>
+                                            <td>₹85/kg</td>
+                                            <td>₹84/kg</td>
+                                            <td class="negative">+1.2%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div id="inventory" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Inventory Management</h2>
+                            <button class="btn-primary" id="addStockBtn">Add Stock</button>
+                        </div>
+                        <div class="inventory-content">
+                            <div class="inventory-stats">
+                                <div class="inventory-stat">
+                                    <h3>Total Materials</h3>
+                                    <p>12</p>
+                                </div>
+                                <div class="inventory-stat">
+                                    <h3>Low Stock Items</h3>
+                                    <p>3</p>
+                                </div>
+                                <div class="inventory-stat">
+                                    <h3>Out of Stock</h3>
+                                    <p>0</p>
+                                </div>
+                            </div>
+                            <div class="inventory-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Material</th>
+                                            <th>Current Stock</th>
+                                            <th>Reorder Level</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Steel</td>
+                                            <td>4,500 kg</td>
+                                            <td>2,000 kg</td>
+                                            <td><span class="status safe">Safe</span></td>
+                                            <td>
+                                                <button class="btn-small">Edit</button>
+                                                <button class="btn-small btn-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Copper</td>
+                                            <td>1,200 kg</td>
+                                            <td>1,500 kg</td>
+                                            <td><span class="status low">Low</span></td>
+                                            <td>
+                                                <button class="btn-small">Edit</button>
+                                                <button class="btn-small btn-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Aluminum</td>
+                                            <td>800 kg</td>
+                                            <td>1,200 kg</td>
+                                            <td><span class="status critical">Critical</span></td>
+                                            <td>
+                                                <button class="btn-small">Edit</button>
+                                                <button class="btn-small btn-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suppliers Tab -->
+                <div id="suppliers" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Supplier Management</h2>
+                            <button class="btn-primary" id="addSupplierBtn">Add Supplier</button>
+                        </div>
+                        <div class="suppliers-content">
+                            <div class="suppliers-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Supplier Name</th>
+                                            <th>Contact</th>
+                                            <th>Materials</th>
+                                            <th>Rating</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Metals India Ltd.</td>
+                                            <td>Rajesh Sharma<br>+91 9876543210</td>
+                                            <td>Steel, Copper, Aluminum</td>
+                                            <td>4.8 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="status safe">Active</span></td>
+                                            <td>
+                                                <button class="btn-small">Edit</button>
+                                                <button class="btn-small btn-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Bharat Steel Works</td>
+                                            <td>Priya Singh<br>+91 9876543211</td>
+                                            <td>Steel, Iron</td>
+                                            <td>4.6 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="status safe">Active</span></td>
+                                            <td>
+                                                <button class="btn-small">Edit</button>
+                                                <button class="btn-small btn-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Copper Corp</td>
+                                            <td>Anil Kumar<br>+91 9876543212</td>
+                                            <td>Copper, Brass</td>
+                                            <td>4.3 <i class="fas fa-star" style="color: gold;"></i></td>
+                                            <td><span class="status safe">Active</span></td>
+                                            <td>
+                                                <button class="btn-small">Edit</button>
+                                                <button class="btn-small btn-danger">Delete</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purchase Orders Tab -->
+                <div id="purchaseOrders" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Purchase Orders</h2>
+                            <button class="btn-primary" id="createPOBtn">Create PO</button>
+                        </div>
+                        <div class="purchase-orders-content">
+                            <div class="purchase-orders-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>PO Number</th>
+                                            <th>Supplier</th>
+                                            <th>Material</th>
+                                            <th>Quantity</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>PO-2024-001</td>
+                                            <td>Metals India Ltd.</td>
+                                            <td>Steel</td>
+                                            <td>5,000 kg</td>
+                                            <td>₹570,000</td>
+                                            <td><span class="status safe">Delivered</span></td>
+                                            <td>
+                                                <button class="btn-small">View</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>PO-2024-002</td>
+                                            <td>Copper Corp</td>
+                                            <td>Copper</td>
+                                            <td>2,000 kg</td>
+                                            <td>₹1,310,000</td>
+                                            <td><span class="status low">In Transit</span></td>
+                                            <td>
+                                                <button class="btn-small">Track</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>PO-2024-003</td>
+                                            <td>Bharat Steel Works</td>
+                                            <td>Steel</td>
+                                            <td>3,000 kg</td>
+                                            <td>₹342,000</td>
+                                            <td><span class="status critical">Pending</span></td>
+                                            <td>
+                                                <button class="btn-small">Approve</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Orders Tab -->
+                <div id="userOrders" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>User Order Requests</h2>
+                            <div class="order-filters">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="pending">Pending</button>
+                                <button class="filter-btn" data-filter="approved">Approved</button>
+                                <button class="filter-btn" data-filter="rejected">Rejected</button>
+                            </div>
+                        </div>
+                        <div class="orders-list" id="officerOrdersList">
+                            <!-- Orders will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="notifications" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Notifications</h2>
+                            <button class="btn-secondary" id="clearAllNotifications">Clear All</button>
+                        </div>
+                        <div class="notifications-list" id="officerNotificationsList">
+                            <!-- Notifications will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="userDashboard" class="page">
+        <div class="container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>SmartProcure</h2>
+                    <p>User Dashboard</p>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="active" data-tab="userDashboard"><i class="fas fa-home"></i> Dashboard</li>
+                    <li data-tab="userMaterials"><i class="fas fa-boxes"></i> Materials</li>
+                    <li data-tab="userOrders"><i class="fas fa-shopping-cart"></i> My Orders</li>
+                    <li data-tab="userNotifications"><i class="fas fa-bell"></i> Notifications</li>
+                    <li id="userLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="header">
+                    <h1>Factory User Dashboard</h1>
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="User">
+                        <div>
+                            <h3>Priya Sharma</h3>
+                            <p>Production Manager</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Dashboard Tab -->
+                <div id="userDashboard" class="tab-content active">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(52, 152, 219, 0.2); color: var(--secondary);">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pending Orders</h3>
+                                <p id="pendingOrdersCount">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(46, 204, 113, 0.2); color: var(--success);">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Completed Orders</h3>
+                                <p>24</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(243, 156, 18, 0.2); color: var(--warning);">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Urgent Requests</h3>
+                                <p>3</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(231, 76, 60, 0.2); color: var(--accent);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Low Stock Alerts</h3>
+                                <p>2</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Low Price Alerts</h2>
+                            </div>
+                            <div class="alerts-list" id="lowPriceAlerts">
+                                <!-- Alerts will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Quick Order</h2>
+                            </div>
+                            <div class="quick-order-form">
+                                <div class="form-control">
+                                    <label for="userMaterial">Material</label>
+                                    <select id="userMaterial">
+                                        <option value="">Select Material</option>
+                                        <option value="steel">Steel</option>
+                                        <option value="copper">Copper</option>
+                                        <option value="aluminum">Aluminum</option>
+                                        <option value="plastic">Plastic</option>
+                                    </select>
+                                </div>
+                                <div class="form-control">
+                                    <label for="userQuantity">Quantity (kg)</label>
+                                    <input type="number" id="userQuantity" placeholder="Enter quantity">
+                                </div>
+                                <div class="form-control">
+                                    <label for="userUrgency">Urgency</label>
+                                    <select id="userUrgency">
+                                        <option value="normal">Normal</option>
+                                        <option value="urgent">Urgent</option>
+                                        <option value="critical">Critical</option>
+                                    </select>
+                                </div>
+                                <button class="btn-primary" id="submitRequest">Submit Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Materials Tab -->
+                <div id="userMaterials" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Available Materials</h2>
+                            <div class="material-filters">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="low-price">Low Price</button>
+                                <button class="filter-btn" data-filter="discount">Special Offers</button>
+                            </div>
+                        </div>
+                        <div class="materials-grid" id="materialsGrid">
+                            <!-- Materials will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Orders Tab -->
+                <div id="userOrders" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>My Orders</h2>
+                        </div>
+                        <div class="orders-list" id="userOrdersList">
+                            <!-- Orders will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Notifications Tab -->
+                <div id="userNotifications" class="tab-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Notifications</h2>
+                            <button class="btn-secondary" id="clearUserNotifications">Clear All</button>
+                        </div>
+                        <div class="notifications-list" id="userNotificationsList">
+                            <!-- Notifications will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <i class="fas fa-bell"></i>
+        <div class="toast-content">
+            <h4 id="toastTitle">Notification</h4>
+            <p id="toastMessage">This is a notification message</p>
+        </div>
+        <button id="closeToast">&times;</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
